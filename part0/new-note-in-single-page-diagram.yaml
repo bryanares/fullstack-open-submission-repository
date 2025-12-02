@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant browser
+    participant server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa
+    server-->>browser: Returns SPA HTML + JavaScript
+
+    browser->>server: GET main.js
+    server-->>browser: Sends JavaScript file
+
+    browser->>server: GET data.json
+    server-->>browser: Returns existing notes JSON
+
+    Note over browser: User writes a note and clicks Save
+
+    browser->>server: POST /new_note_spa\n{ "content": "note text", "date": "timestamp" }
+    server-->>browser: Response 201 Created
+
+    browser->>browser: Update DOM using JavaScript(no page refresh)
+

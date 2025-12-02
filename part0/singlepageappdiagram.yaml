@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant browser
+    participant server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa
+    server-->>browser: Returns SPA HTML
+
+    browser->>server: GET main.js
+    server-->>browser: Sends JavaScript
+
+    browser->>server: GET data.json
+    server-->>browser: Returns notes JSON
+
+    Note over browser: Browser executes JS and renders notes dynamically
+

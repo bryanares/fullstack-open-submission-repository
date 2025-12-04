@@ -10,7 +10,7 @@ const Content = (props) => {
 	return props.course.parts.map((part) => {
 
 		return(
-			<p>
+			<p key = {part.name}>
 				{part.name} {part.exercises}
 			</p>
 		);
